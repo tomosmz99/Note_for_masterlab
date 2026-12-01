@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" width="1200" height="880" font-family="'Meiryo UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="1200" height="880" fill="#F8FAFC"/>
+
+  <!-- メインタイトル -->
+  <text x="600" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#0F172A">Preference / Balance / Hybrid スコアリングの比較と統合設計（最新版）</text>
+  <text x="600" y="60" text-anchor="middle" font-size="13" fill="#475569">全手法で「配置後予測使用率」と「80%安全上限」を共通適用した上での、評価軸の違いと統合効果</text>
+
+  <!-- 共通前処理バー -->
+  <rect x="30" y="76" width="1140" height="50" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+  <text x="600" y="97" text-anchor="middle" font-size="13" font-weight="bold" fill="#0F172A">【共通前処理】配置後予測使用率の算出と 80% 安全上限チェック（_extract_metrics_and_check_capacity）</text>
+  <text x="600" y="117" text-anchor="middle" font-size="11.5" fill="#334155">配置後予測 f_r = (used_r + req_r) / total_r を全リソースで計算し、いずれか 1 つでも 80% を超過する場合は一律 0 点（配置不可）として除外</text>
+
+  <!-- ==================== 左パネル: Preference Score ==================== -->
+  <rect x="30" y="142" width="555" height="424" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <path d="M 30 152 Q 30 142 40 142 L 575 142 Q 585 142 585 152 L 585 190 L 30 190 Z" fill="#1D4ED8"/>
+  <text x="307" y="172" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">① Preference Score（ユーザー視点：配置後残余の最大化）</text>
+
+  <text x="307" y="216" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1E3A8A">着眼点：配置後も「ユーザー重視リソース」にどれだけ余力が残るか？</text>
+
+  <!-- Node A (余力大・均等) -->
+  <rect x="52" y="234" width="242" height="202" rx="8" fill="#F8FAFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="173" y="256" text-anchor="middle" font-size="13" font-weight="bold" fill="#1D4ED8">Node A（配置後：余力大）</text>
+
+  <text x="64" y="286" font-size="11" font-weight="bold" fill="#334155">CPU (×3)</text>
+  <rect x="138" y="274" width="100" height="14" rx="3" fill="#E2E8F0"/>
+  <rect x="138" y="274" width="35" height="14" rx="3" fill="#3B82F6"/>
+  <line x1="218" y1="270" x2="218" y2="370" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="246" y="286" font-size="11" fill="#1E293B">35%</text>
+
+  <text x="64" y="320" font-size="11" font-weight="bold" fill="#334155">Mem (×2)</text>
+  <rect x="138" y="308" width="100" height="14" rx="3" fill="#E2E8F0"/>
+  <rect x="138" y="308" width="30" height="14" rx="3" fill="#3B82F6"/>
+  <text x="246" y="320" font-size="11" fill="#1E293B">30%</text>
+
+  <text x="64" y="354" font-size="11" font-weight="bold" fill="#334155">BW  (×1)</text>
+  <rect x="138" y="342" width="100" height="14" rx="3" fill="#E2E8F0"/>
+  <rect x="138" y="342" width="20" height="14" rx="3" fill="#3B82F6"/>
+  <text x="246" y="354" font-size="11" fill="#1E293B">20%</text>
+
+  <text x="218" y="378" text-anchor="middle" font-size="9.5" fill="#DC2626">80%安全上限</text>
+  <text x="173" y="400" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1D4ED8">加重平均 ＝ 61.5点</text>
+  <text x="173" y="418" text-anchor="middle" font-size="10" fill="#475569">配置後残余 (0.8 - f_r)/0.8 の加重和</text>
+
+  <!-- Node B (偏りありでも同点になる例) -->
+  <rect x="320" y="234" width="242" height="202" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="441" y="256" text-anchor="middle" font-size="13" font-weight="bold" fill="#B45309">Node B（配置後：偏り大）</text>
+
+  <text x="332" y="286" font-size="11" font-weight="bold" fill="#334155">CPU (×3)</text>
+  <rect x="406" y="274" width="100" height="14" rx="3" fill="#E2E8F0"/>
+  <rect x="406" y="274" width="75" height="14" rx="3" fill="#EF4444"/>
+  <line x1="486" y1="270" x2="486" y2="370" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="514" y="286" font-size="11" font-weight="bold" fill="#B91C1C">75%</text>
+
+  <text x="332" y="320" font-size="11" font-weight="bold" fill="#334155">Mem (×2)</text>
+  <rect x="406" y="308" width="100" height="14" rx="3" fill="#E2E8F0"/>
+  <rect x="406" y="308" width="15" height="14" rx="3" fill="#64748B"/>
+  <text x="514" y="320" font-size="11" fill="#475569">15%</text>
+
+  <text x="332" y="354" font-size="11" font-weight="bold" fill="#334155">BW  (×1)</text>
+  <rect x="406" y="342" width="100" height="14" rx="3" fill="#E2E8F0"/>
+  <rect x="406" y="342" width="15" height="14" rx="3" fill="#64748B"/>
+  <text x="514" y="354" font-size="11" fill="#475569">15%</text>
+
+  <text x="486" y="378" text-anchor="middle" font-size="9.5" fill="#DC2626">80%安全上限</text>
+  <text x="441" y="400" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#B45309">加重平均 ＝ 43.8点</text>
+  <text x="441" y="418" text-anchor="middle" font-size="10" fill="#92400E">※ 45%均等ノードと同点扱いになる！</text>
+
+  <!-- 左パネル 要点まとめ -->
+  <rect x="52" y="450" width="510" height="102" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="68" y="472" font-size="12" font-weight="bold" fill="#1E40AF">特徴と限界（K8s LeastAllocated 準拠）：</text>
+  <text x="68" y="494" font-size="11.5" fill="#1E3A8A">・配置後予測＋80%除外により、単体でも「80%超過の過負荷配置」は確実に防止</text>
+  <text x="68" y="516" font-size="11.5" fill="#1E3A8A">・ユーザー優先度重み（CPU×3, Mem×2, BW×1）を反映し、小型エッジも活用</text>
+  <text x="68" y="538" font-size="11.5" fill="#B91C1C">・限界：足し算(平均)のため「CPU 75%・他 15%」のような立ち枯れ(偏り)を検知できない</text>
+
+  <!-- ==================== 右パネル: Balance Score ==================== -->
+  <rect x="615" y="142" width="555" height="424" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <path d="M 615 152 Q 615 142 625 142 L 1160 142 Q 1170 142 1170 152 L 1170 190 L 615 190 Z" fill="#047857"/>
+  <text x="892" y="172" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">② Balance Score（インフラ視点：ノード内リソース均等化）</text>
+
+  <text x="892" y="216" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#064E3B">着眼点：配置後に「1ノード内の3リソース」が揃うか？（立ち枯れ防止）</text>
+
+  <!-- NG例: 偏り大 -->
+  <rect x="637" y="234" width="242" height="202" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <text x="758" y="256" text-anchor="middle" font-size="13" font-weight="bold" fill="#B91C1C">NG：リソース偏り（Node B例）</text>
+
+  <line x1="658" y1="296" x2="858" y2="296" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="844" y="291" text-anchor="end" font-size="9.5" fill="#DC2626">80%上限</text>
+  <line x1="658" y1="376" x2="858" y2="376" stroke="#94A3B8" stroke-width="1.5"/>
+
+  <!-- CPU 75% -->
+  <rect x="676" y="301" width="36" height="75" rx="2" fill="#EF4444"/>
+  <text x="694" y="295" text-anchor="middle" font-size="11" font-weight="bold" fill="#B91C1C">75%</text>
+  <text x="694" y="392" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">CPU</text>
+
+  <!-- Mem 15% -->
+  <rect x="740" y="361" width="36" height="15" rx="2" fill="#94A3B8"/>
+  <text x="758" y="355" text-anchor="middle" font-size="11" fill="#475569">15%</text>
+  <text x="758" y="392" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">Mem</text>
+
+  <!-- BW 15% -->
+  <rect x="804" y="361" width="36" height="15" rx="2" fill="#94A3B8"/>
+  <text x="822" y="355" text-anchor="middle" font-size="11" fill="#475569">15%</text>
+  <text x="822" y="392" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">BW</text>
+
+  <text x="758" y="411" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#B91C1C">偏差 diff = 40.0% → 60.0点</text>
+  <text x="758" y="427" text-anchor="middle" font-size="10" fill="#7F1D1D">CPU残5%で次が置けずMem/BWが立ち枯れ</text>
+
+  <!-- OK例: 均等 -->
+  <rect x="905" y="234" width="242" height="202" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="1026" y="256" text-anchor="middle" font-size="13" font-weight="bold" fill="#065F46">OK：配置後も均等な状態</text>
+
+  <line x1="926" y1="296" x2="1126" y2="296" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="1112" y="291" text-anchor="end" font-size="9.5" fill="#DC2626">80%上限</text>
+  <line x1="926" y1="376" x2="1126" y2="376" stroke="#94A3B8" stroke-width="1.5"/>
+
+  <!-- CPU 50% -->
+  <rect x="944" y="331" width="36" height="45" fill="#34D399"/>
+  <rect x="944" y="326" width="36" height="5" fill="#065F46"/>
+  <text x="962" y="320" text-anchor="middle" font-size="11" font-weight="bold" fill="#065F46">50%</text>
+  <text x="962" y="392" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">CPU</text>
+
+  <!-- Mem 48% -->
+  <rect x="1008" y="336" width="36" height="40" fill="#34D399"/>
+  <rect x="1008" y="328" width="36" height="8" fill="#065F46"/>
+  <text x="1026" y="322" text-anchor="middle" font-size="11" font-weight="bold" fill="#065F46">48%</text>
+  <text x="1026" y="392" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">Mem</text>
+
+  <!-- BW 46% -->
+  <rect x="1072" y="336" width="36" height="40" fill="#34D399"/>
+  <rect x="1072" y="330" width="36" height="6" fill="#065F46"/>
+  <text x="1090" y="324" text-anchor="middle" font-size="11" font-weight="bold" fill="#065F46">46%</text>
+  <text x="1090" y="392" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">BW</text>
+
+  <text x="1026" y="411" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#065F46">偏差 diff = 2.7% → 97.3点</text>
+  <text x="1026" y="427" text-anchor="middle" font-size="10" fill="#047857">濃い緑＝新規関数(+Δ)による増加分</text>
+
+  <!-- 右パネル 要点まとめ -->
+  <rect x="637" y="450" width="510" height="102" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="653" y="472" font-size="12" font-weight="bold" fill="#065F46">特徴と限界（K8s BalancedResourceAllocation 準拠）：</text>
+  <text x="653" y="494" font-size="11.5" fill="#064E3B">・「ノード間の分散」ではなく「単一ノード内の3リソース均衡」を評価</text>
+  <text x="653" y="516" font-size="11.5" fill="#064E3B">・8回連続配置でも平均偏差 11.34% と極めて安定、実行応答も最速 (65.17ms)</text>
+  <text x="653" y="538" font-size="11.5" fill="#B45309">・限界：総容量の大きい上位ノード(3台)に集中しやすく、小型エッジを活用しにくい</text>
+
+  <!-- ==================== 矢印 ==================== -->
+  <line x1="307" y1="566" x2="307" y2="598" stroke="#1D4ED8" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <line x1="892" y1="566" x2="892" y2="598" stroke="#047857" stroke-width="3" marker-end="url(#arrow-green)"/>
+
+  <!-- ==================== 下部パネル: Hybrid Score ==================== -->
+  <rect x="30" y="603" width="1140" height="252" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+  <path d="M 30 613 Q 30 603 40 603 L 1160 603 Q 1170 603 1170 613 L 1170 645 L 30 645 Z" fill="#1E293B"/>
+  <text x="600" y="630" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#FFFFFF">③ Hybrid Score（多目的最適化による加重統合）— 3手法の実験比較と統合の意義</text>
+
+  <!-- 数式ボックス -->
+  <rect x="200" y="658" width="800" height="40" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="600" y="683" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Combined Score = ( W_pref × Preference Score + W_bal × Balance Score ) ÷ ( W_pref + W_bal )</text>
+
+  <!-- 3つの比較サマリーカード (8回連続シミュレーション実測結果) -->
+  <rect x="52" y="712" width="348" height="122" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="226" y="736" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E40AF">Preference-only（エッジ分散型）</text>
+  <text x="68" y="760" font-size="11.5" fill="#1E3A8A">・使用ノード数：4 / 10 台（最多分散）</text>
+  <text x="68" y="782" font-size="11.5" fill="#1E3A8A">・80%超過：0 回（配置後予測により安全）</text>
+  <text x="68" y="804" font-size="11.5" fill="#B91C1C">・配置先平均偏差：19.23%（最大 32.0%）</text>
+  <text x="68" y="824" font-size="11.5" fill="#1E3A8A">・平均実行応答：77.60 ms</text>
+
+  <rect x="426" y="712" width="348" height="122" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="600" y="736" text-anchor="middle" font-size="13" font-weight="bold" fill="#065F46">Balance-only（均等・高速型）</text>
+  <text x="442" y="760" font-size="11.5" fill="#064E3B">・使用ノード数：3 / 10 台（大型集中傾向）</text>
+  <text x="442" y="782" font-size="11.5" fill="#064E3B">・80%超過：0 回</text>
+  <text x="442" y="804" font-size="11.5" fill="#047857" font-weight="bold">・配置先平均偏差：11.34%（最も均等）</text>
+  <text x="442" y="824" font-size="11.5" fill="#047857" font-weight="bold">・平均実行応答：65.17 ms（最速）</text>
+
+  <rect x="800" y="712" width="348" height="122" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="974" y="736" text-anchor="middle" font-size="13" font-weight="bold" fill="#5B21B6">Hybrid 1:1 / 1:2（総合バランス型）</text>
+  <text x="816" y="760" font-size="11.5" fill="#4C1D95">・使用ノード数：3 / 10 台（iot-gw-01も活用）</text>
+  <text x="816" y="782" font-size="11.5" fill="#4C1D95">・80%超過：0 回</text>
+  <text x="816" y="804" font-size="11.5" fill="#5B21B6" font-weight="bold">・配置先平均偏差：14.57〜14.76%（偏り抑制）</text>
+  <text x="816" y="824" font-size="11.5" fill="#5B21B6" font-weight="bold">・平均実行応答：74.45〜74.93 ms（高速維持）</text>
+</svg>
